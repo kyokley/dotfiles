@@ -191,6 +191,9 @@ The `common` keys are baselines every host inherits; platform keys
   The deployed spindle rejected the documented multi-workflow `workflows:`
   wrapper with `test.yml: missing engine`; do not assume documentation and
   deployed spindle versions match.
+- Give pull-request triggers an explicit target-branch filter for spindle
+  compatibility. Use `branch: "**"` to match all targets, including names
+  containing `/`; omitting the filter can leave PR workflows unmatched.
 
 ### Dev shell & formatting
 

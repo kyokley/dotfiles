@@ -2,6 +2,7 @@
 # and 6 hours for builds. Tangled does not cancel superseded runs automatically.
 when:
   - event: pull_request
+    branch: "**"
   - event: push
     branch: main
 engine: microvm
