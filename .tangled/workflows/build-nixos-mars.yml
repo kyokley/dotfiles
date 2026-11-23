@@ -1,0 +1,19 @@
+when:
+  - event: push
+    branch: main
+engine: microvm
+image: nixos
+dependencies: [cachix]
+substituters:
+  https://horus.cachix.org: "horus.cachix.org-1:YZ4tQYAoKH+zkKbD4aqFcMHgZxIM7Uo4dPEfwUrubT4="
+environment:
+  NIX_CONFIG: "experimental-features = nix-command flakes"
+steps:
+  - name: Build NixOS mars
+    command: |
+      set -euo pipefail
+      if [[ -n "${CACHIX_AUTH_TOKEN:-}" ]]; then
+        cachix watch-exec horus -- nix build --no-link --print-build-logs '.#nixosConfigurations.mars.config.system.build.toplevel'
+      else
+        nix build --no-link --print-build-logs '.#nixosConfigurations.mars.config.system.build.toplevel'
+      fi

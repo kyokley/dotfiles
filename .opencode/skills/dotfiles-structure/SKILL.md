@@ -65,7 +65,7 @@ The `common` keys are baselines every host inherits; platform keys
 | `flake.nix` | Inputs, flake-parts setup, import-tree wiring |
 | `devenv.nix` / `devenv.yaml` / `.envrc` | Dev shell (direnv + devenv), pre-commit hooks config |
 | `.pre-commit-config.yaml` | **GENERATED** by git-hooks.nix — never edit |
-| `.tangled/workflows/test.yml` | Linux CI: evaluates flake checks and configurations on PRs and main pushes; seven independent NixOS microVM workflows build each unique NixOS and standalone home-manager output on main pushes, using Horus Cachix and uploading when a write token is available |
+| `.tangled/workflows/*.yml` | Linux CI: `evaluate.yml` evaluates flake checks and configurations on PRs and main pushes; seven standalone `build-*.yml` NixOS microVM workflows build each unique NixOS and standalone home-manager output on main pushes, using Horus Cachix and uploading when a write token is available |
 | `.github/workflows/test.yml` | Darwin CI: builds the nix-darwin output on ARM macOS on main pushes and uploads to Horus Cachix when a write token is available |
 | `tests/krill-widget.lua` | Standalone Lua regression tests for the Noctalia Krill widget; see "Lua widget tests" |
 | `tests/noctalia-global-workspaces.lua` | Standalone Lua regression tests for the Noctalia global-workspaces plugin; see "Lua widget tests" |
@@ -151,7 +151,7 @@ The `common` keys are baselines every host inherits; platform keys
 3. Register in `modules/hosts/base.nix` with the right generator
    (`mkNixosConfiguration` / `mkDarwinConfiguration` / `mkHomeConfiguration`).
 4. Add the identity to `modules/parts/_secrets/secrets.nix` and the host to
-   the appropriate build workflow in `.tangled/workflows/test.yml` (Linux)
+   the appropriate build workflow under `.tangled/workflows/` (Linux)
    or `.github/workflows/test.yml` (Darwin). Update the Tangled evaluation
    loops for NixOS or standalone home-manager hosts.
 5. Set `home.stateVersion` (and `system.stateVersion`) on first deploy — then
@@ -187,6 +187,10 @@ The `common` keys are baselines every host inherits; platform keys
   Tangled has no documented per-workflow timeout or automatic cancellation
   equivalent to GitHub concurrency groups. Darwin stays on GitHub because
   Tangled macOS requires a separate Namespace workspace and federation setup.
+- Keep each Tangled workflow in its own file, with `engine` at the root.
+  The deployed spindle rejected the documented multi-workflow `workflows:`
+  wrapper with `test.yml: missing engine`; do not assume documentation and
+  deployed spindle versions match.
 
 ### Dev shell & formatting
 
