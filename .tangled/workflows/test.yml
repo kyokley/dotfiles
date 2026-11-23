@@ -1,0 +1,172 @@
+# Configure the spindle workflow timeout to at least 15 minutes for evaluation
+# and 6 hours for builds. Tangled does not cancel superseded runs automatically.
+workflows:
+  evaluate:
+    when:
+      - event: pull_request
+      - event: push
+        branch: main
+    engine: microvm
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://horus.cachix.org: "horus.cachix.org-1:YZ4tQYAoKH+zkKbD4aqFcMHgZxIM7Uo4dPEfwUrubT4="
+    environment:
+      NIX_CONFIG: "experimental-features = nix-command flakes"
+    steps:
+      - name: Evaluate flake checks
+        command: nix flake check --keep-going
+      - name: Evaluate NixOS configurations
+        command: |
+          set -euo pipefail
+          for host in mars mercury; do
+            nix eval --raw --show-trace \
+              ".#nixosConfigurations.${host}.config.system.build.toplevel.drvPath"
+          done
+      - name: Evaluate Home Manager configurations
+        command: |
+          set -euo pipefail
+          for host in yokley@venus yokley@almagest yokley@jupiter yokley@singularity; do
+            nix eval --raw --show-trace \
+              ".#homeConfigurations.\"${host}\".activationPackage.drvPath"
+          done
+  build-nixos-mars:
+    when:
+      - event: push
+        branch: main
+    engine: microvm
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://horus.cachix.org: "horus.cachix.org-1:YZ4tQYAoKH+zkKbD4aqFcMHgZxIM7Uo4dPEfwUrubT4="
+    environment:
+      NIX_CONFIG: "experimental-features = nix-command flakes"
+    steps:
+      - name: Build NixOS mars
+        command: |
+          set -euo pipefail
+          if [[ -n "${CACHIX_AUTH_TOKEN:-}" ]]; then
+            cachix watch-exec horus -- nix build --no-link --print-build-logs '.#nixosConfigurations.mars.config.system.build.toplevel'
+          else
+            nix build --no-link --print-build-logs '.#nixosConfigurations.mars.config.system.build.toplevel'
+          fi
+  build-nixos-mercury:
+    when:
+      - event: push
+        branch: main
+    engine: microvm
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://horus.cachix.org: "horus.cachix.org-1:YZ4tQYAoKH+zkKbD4aqFcMHgZxIM7Uo4dPEfwUrubT4="
+    environment:
+      NIX_CONFIG: "experimental-features = nix-command flakes"
+    steps:
+      - name: Build NixOS mercury
+        command: |
+          set -euo pipefail
+          if [[ -n "${CACHIX_AUTH_TOKEN:-}" ]]; then
+            cachix watch-exec horus -- nix build --no-link --print-build-logs '.#nixosConfigurations.mercury.config.system.build.toplevel'
+          else
+            nix build --no-link --print-build-logs '.#nixosConfigurations.mercury.config.system.build.toplevel'
+          fi
+  build-home-mars:
+    when:
+      - event: push
+        branch: main
+    engine: microvm
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://horus.cachix.org: "horus.cachix.org-1:YZ4tQYAoKH+zkKbD4aqFcMHgZxIM7Uo4dPEfwUrubT4="
+    environment:
+      NIX_CONFIG: "experimental-features = nix-command flakes"
+    steps:
+      - name: Build Home Manager mars
+        command: |
+          set -euo pipefail
+          if [[ -n "${CACHIX_AUTH_TOKEN:-}" ]]; then
+            cachix watch-exec horus -- nix build --no-link --print-build-logs '.#homeConfigurations.default.activationPackage'
+          else
+            nix build --no-link --print-build-logs '.#homeConfigurations.default.activationPackage'
+          fi
+  build-home-venus:
+    when:
+      - event: push
+        branch: main
+    engine: microvm
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://horus.cachix.org: "horus.cachix.org-1:YZ4tQYAoKH+zkKbD4aqFcMHgZxIM7Uo4dPEfwUrubT4="
+    environment:
+      NIX_CONFIG: "experimental-features = nix-command flakes"
+    steps:
+      - name: Build Home Manager venus
+        command: |
+          set -euo pipefail
+          if [[ -n "${CACHIX_AUTH_TOKEN:-}" ]]; then
+            cachix watch-exec horus -- nix build --no-link --print-build-logs '.#homeConfigurations."yokley@venus".activationPackage'
+          else
+            nix build --no-link --print-build-logs '.#homeConfigurations."yokley@venus".activationPackage'
+          fi
+  build-home-almagest:
+    when:
+      - event: push
+        branch: main
+    engine: microvm
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://horus.cachix.org: "horus.cachix.org-1:YZ4tQYAoKH+zkKbD4aqFcMHgZxIM7Uo4dPEfwUrubT4="
+    environment:
+      NIX_CONFIG: "experimental-features = nix-command flakes"
+    steps:
+      - name: Build Home Manager almagest
+        command: |
+          set -euo pipefail
+          if [[ -n "${CACHIX_AUTH_TOKEN:-}" ]]; then
+            cachix watch-exec horus -- nix build --no-link --print-build-logs '.#homeConfigurations."yokley@almagest".activationPackage'
+          else
+            nix build --no-link --print-build-logs '.#homeConfigurations."yokley@almagest".activationPackage'
+          fi
+  build-home-jupiter:
+    when:
+      - event: push
+        branch: main
+    engine: microvm
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://horus.cachix.org: "horus.cachix.org-1:YZ4tQYAoKH+zkKbD4aqFcMHgZxIM7Uo4dPEfwUrubT4="
+    environment:
+      NIX_CONFIG: "experimental-features = nix-command flakes"
+    steps:
+      - name: Build Home Manager jupiter
+        command: |
+          set -euo pipefail
+          if [[ -n "${CACHIX_AUTH_TOKEN:-}" ]]; then
+            cachix watch-exec horus -- nix build --no-link --print-build-logs '.#homeConfigurations."yokley@jupiter".activationPackage'
+          else
+            nix build --no-link --print-build-logs '.#homeConfigurations."yokley@jupiter".activationPackage'
+          fi
+  build-home-singularity:
+    when:
+      - event: push
+        branch: main
+    engine: microvm
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://horus.cachix.org: "horus.cachix.org-1:YZ4tQYAoKH+zkKbD4aqFcMHgZxIM7Uo4dPEfwUrubT4="
+    environment:
+      NIX_CONFIG: "experimental-features = nix-command flakes"
+    steps:
+      - name: Build Home Manager singularity
+        command: |
+          set -euo pipefail
+          if [[ -n "${CACHIX_AUTH_TOKEN:-}" ]]; then
+            cachix watch-exec horus -- nix build --no-link --print-build-logs '.#homeConfigurations."yokley@singularity".activationPackage'
+          else
+            nix build --no-link --print-build-logs '.#homeConfigurations."yokley@singularity".activationPackage'
+          fi
