@@ -215,13 +215,13 @@
                 layer = "top";
                 # Horizontal bar: start = left, center = middle, end = right.
                 start = [
-                  "caffeine"
                   "bongocat"
                   "active_window"
                 ];
                 center = ["media"];
                 end =
-                  (map (x: "group:${x}") grouped_widgets)
+                  ["caffeine"]
+                  ++ (map (x: "group:${x}") grouped_widgets)
                   ++ single_widgets;
                 # Capsule groups are declared on the bar as an array of tables,
                 # referenced from lanes via the "group:<id>" token.
