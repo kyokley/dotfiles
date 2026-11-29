@@ -215,6 +215,7 @@
                 layer = "top";
                 # Horizontal bar: start = left, center = middle, end = right.
                 start = [
+                  "caffeine"
                   "bongocat"
                   "active_window"
                 ];
