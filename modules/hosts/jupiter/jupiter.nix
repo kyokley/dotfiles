@@ -34,35 +34,6 @@
             );
           };
         };
-        mediawaiter-weekly-tasks = {
-          Unit.Description = "Run tasks weekly";
-          Service = {
-            Type = "oneshot";
-            ExecStart = toString (
-              pkgs.writeShellScript "mediawaiter-weekly-tasks" ''
-                ${pkgs.bash}/bin/bash /mnt/external/backup.sh 2>&1 > /home/${username}/file_backup.log
-              ''
-            );
-          };
-        };
-        borg-update = {
-          Unit.Description = "Create borg backup";
-          Service = {
-            Type = "oneshot";
-            ExecStart = toString (
-              pkgs.writeShellScript "borg-update-script" ''
-                PATH=$PATH:${
-                  lib.makeBinPath [
-                    pkgs.nix
-                    pkgs.coreutils
-                    pkgs.busybox
-                  ]
-                }
-                ${pkgs.borgmatic}/bin/borgmatic create --stats
-              ''
-            );
-          };
-        };
       };
 
       user.timers = {
@@ -79,52 +50,10 @@
           };
           Install.WantedBy = ["timers.target"];
         };
-        mediawaiter-weekly-tasks = {
-          Unit = {
-            Description = "Run tasks weekly";
-            After = ["network.target"];
-          };
-          Timer = {
-            OnCalendar = "weekly";
-            RandomizedDelaySec = 14400;
-            Persistent = true;
-            Unit = "mediawaiter-weekly-tasks.service";
-          };
-          Install.WantedBy = ["timers.target"];
-        };
-        borg-update = {
-          Unit = {
-            Description = "Update borg backup";
-            After = ["network.target"];
-          };
-          Timer = {
-            OnCalendar = "*-*-* 2:00:00";
-            RandomizedDelaySec = 3600;
-            Persistent = true;
-            Unit = "borg-update.service";
-          };
-          Install.WantedBy = ["timers.target"];
-        };
       };
     };
 
     programs = {
-      borgmatic = {
-        enable = true;
-        backups = {
-          mediawaiter = {
-            settings = {
-              source_directories = [
-                "/mnt/hd"
-                "/mnt/hd2"
-              ];
-              repositories = ["ssh://u415868@u415868.your-storagebox.de:23/./mw-repo"];
-              encryption_passcommand = "${pkgs.pass}/bin/pass borg/mediawaiter";
-            };
-          };
-        };
-      };
-
       zsh.prezto.extraConfig = lib.mkAfter ''
         function mc-run() {
             cd ${homeDir}/workspace/MediaConverterProd
