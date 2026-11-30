@@ -67,6 +67,10 @@
               command = "${pkgs.alejandra}/bin/alejandra -";
               patterns = ["glob:'**/*.nix'"];
             };
+            prettier = {
+              command = "${pkgs.prettier}/bin/prettier --stdin-filepath=$path";
+              patterns = ["glob:'**/*.js'"];
+            };
           };
           revset-aliases = {
             "closest_pushable(to)" = ''heads(::to & mutable() & ~description(exact:"") & (~empty() | merges()))'';
