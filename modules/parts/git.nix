@@ -40,6 +40,7 @@
       programs = {
         git = {
           enable = true;
+          package = lib.mkForce pkgs.gitFull;
           signing.format = null;
           settings = {
             init = {
@@ -49,6 +50,7 @@
               email = lib.mkDefault "${username}@${hostName}";
               name = lib.mkDefault fullName;
             };
+            credential.helper = "libsecret";
             alias = {
               mt = "!nvim -c DiffviewOpen";
               lol = ''log --graph --decorate --pretty=oneline --abbrev-commit --max-count=1000'';
