@@ -357,6 +357,8 @@ is uncertain.
 - Textura's Home Manager module also installs plain `pkgs.git`. Give the
   configured `programs.git.package` variant higher priority with `lib.hiPrio`
   so `gitFull` wins file collisions without changing the plugin's dependencies.
+  `lib.mkForce` controls option merging, not package-file priority; retain
+  `lib.hiPrio` inside it when both are needed.
 - Agenix's default Darwin `age.secretsDir` contains shell command substitution,
   which cannot be embedded in a literal `nix.conf` include. `homeManager.darwin`
   sets it to `~/.agenix`; decrypted generations still use macOS temporary storage.

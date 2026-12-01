@@ -40,7 +40,7 @@
       programs = {
         git = {
           enable = true;
-          package = lib.mkForce pkgs.gitFull;
+          package = lib.hiPrio pkgs.gitFull;
           signing.format = null;
           settings = {
             init = {
