@@ -515,6 +515,11 @@
               workspace = "6 silent";
             }
             {
+              match.class = "[Ff]irefox";
+              no_max_size = true;
+              float = false;
+            }
+            {
               match.class = "chromium-browser";
               workspace = "6 silent";
             }
