@@ -481,6 +481,8 @@ in {
           shell = {
             font_family = "Hack Nerd Font Mono"; # installed via nerd-fonts.hack
             telemetry_enabled = false;
+            # Keep launched apps alive when the Noctalia service restarts.
+            launch_apps_as_systemd_services = true;
             # Panels opened without a source bar (IPC panel-toggle, shortcuts, dock)
             # attach to the first enabled bar alphabetically (`bottom` in TOML order) —
             # pin them to the top bar instead.

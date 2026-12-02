@@ -433,6 +433,10 @@ is uncertain.
 - Noctalia must follow system `nixpkgs`: it dynamically loads host PAM libraries,
   so an independent older glibc can fail the system PAM ABI. Unlike Hyprland and
   Mesa, do not preserve an independent older libc pin for Noctalia.
+- Noctalia's user service kills its entire cgroup on restart. Keep
+  `shell.launch_apps_as_systemd_services = true` so apps it launches run in
+  independent services. This only protects newly launched processes; existing
+  apps in Noctalia's cgroup must be relaunched.
 - Noctalia 5.6.0 leaves its next-sleep lock bypass armed when a detached suspend
   command starts but sleep is inhibited. A later lid-close can then sleep unlocked.
   `noctalia.nix` shares a patched package between NixOS and Home Manager: the bypass
