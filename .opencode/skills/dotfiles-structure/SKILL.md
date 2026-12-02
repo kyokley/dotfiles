@@ -433,6 +433,12 @@ is uncertain.
 - Noctalia must follow system `nixpkgs`: it dynamically loads host PAM libraries,
   so an independent older glibc can fail the system PAM ABI. Unlike Hyprland and
   Mesa, do not preserve an independent older libc pin for Noctalia.
+- Noctalia 5.6.0 leaves its next-sleep lock bypass armed when a detached suspend
+  command starts but sleep is inhibited. A later lid-close can then sleep unlocked.
+  `noctalia.nix` shares a patched package between NixOS and Home Manager: the bypass
+  only applies when `[lockscreen].lock_before_suspend` is disabled. With it enabled,
+  even plain Suspend locks first. The fail-fast substitution must be reviewed when
+  updating Noctalia; remove it once upstream enforces the same policy safely.
 - Noctalia 5.2.1 applies declarative `radius` to row backgrounds, not buttons.
   Rounded Flex backgrounds do not clip children; wrappers must accommodate
   native button corner geometry and padding.

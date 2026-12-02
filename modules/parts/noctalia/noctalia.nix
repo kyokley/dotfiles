@@ -1,4 +1,17 @@
-{
+{inputs, ...}: let
+  noctaliaPackage = system:
+    inputs.noctalia.packages.${system}.default.overrideAttrs (old: {
+      postPatch =
+        (old.postPatch or "")
+        + ''
+          # A blocked detached suspend leaves m_skipLockOnNextSleep armed.
+          # Never let that stale flag bypass the global lock-before-sleep policy.
+          substituteInPlace src/app/application_services.cpp \
+            --replace-fail 'if (m_skipLockOnNextSleep) {' \
+              'if (m_skipLockOnNextSleep && !m_configService.shouldLockBeforeSuspend()) {'
+        '';
+    });
+in {
   flake.modules = {
     homeManager.noctalia = {
       inputs,
@@ -48,6 +61,7 @@
 
       programs.noctalia = {
         enable = true;
+        package = noctaliaPackage pkgs.stdenv.hostPlatform.system;
         systemd.enable = true;
 
         settings = {
@@ -106,6 +120,7 @@
           # lid-triggered HandleLidSwitch=suspend from logind.
           lockscreen = {
             enabled = true;
+            lock_before_suspend = true;
           };
 
           calendar = {
@@ -598,6 +613,7 @@
     };
     nixos.noctalia = {
       inputs,
+      pkgs,
       username,
       ...
     }: {
@@ -613,6 +629,7 @@
 
       programs.noctalia = {
         enable = true;
+        package = noctaliaPackage pkgs.stdenv.hostPlatform.system;
         recommendedServices.enable = true;
       };
 
