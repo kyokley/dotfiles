@@ -510,6 +510,8 @@
             }
             {
               match.class = "brave-browser";
+              no_max_size = true;
+              float = false;
               workspace = "6 silent";
             }
             {

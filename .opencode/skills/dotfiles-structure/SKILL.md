@@ -430,6 +430,9 @@ is uncertain.
   hook when Home Manager's Hyprland systemd integration is disabled: Hyprland
   skips native environment export under `MANAGERPID`, and UWSM otherwise times
   out waiting for `WAYLAND_DISPLAY` and `HYPRLAND_INSTANCE_SIGNATURE`.
+- Hyprland's master layout re-floats windows whose client maximum-size hints
+  cannot fit a tile. Brave PiP needs `no_max_size = true` as well as
+  `float = false`; the shared Brave rule intentionally matches all titles.
 - Noctalia must follow system `nixpkgs`: it dynamically loads host PAM libraries,
   so an independent older glibc can fail the system PAM ABI. Unlike Hyprland and
   Mesa, do not preserve an independent older libc pin for Noctalia.
