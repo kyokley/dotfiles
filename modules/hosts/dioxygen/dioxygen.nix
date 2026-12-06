@@ -1,6 +1,6 @@
 {constants, ...}: {
   flake.modules = {
-    homeManager."yokley@dioxygen" = {inputs, ...}: {
+    homeManager."yokley@dioxygen" = {inputs, pkgs, ...}: {
       imports = with inputs.self.modules.homeManager; [
         dev
         opencode
@@ -31,6 +31,12 @@
               Port = 10101;
             };
           };
+        };
+
+        ghostty = {
+          enable = true;
+          package = pkgs.ghostty-bin;
+          enableZshIntegration = true;
         };
       };
     };
