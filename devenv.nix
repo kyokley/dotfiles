@@ -12,6 +12,9 @@ in {
 
   # https://devenv.sh/basics/
   # env.GREET = "devenv";
+  env = {
+    GHOSTTY_RESOURCES_DIR = "";
+  };
 
   # https://devenv.sh/packages/
   packages =
