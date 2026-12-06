@@ -93,7 +93,7 @@ The `common` keys are baselines every host inherits; platform keys
 | `hyprland.nix`, `waybar/`, `rofi/`, `dunst.nix`, `picom.nix` (+ `picom.conf`), `noctalia/` | various | Window managers / desktop; Noctalia includes local bar plugins such as `krill/`, `workspace-layout/`, and `global-workspaces/` |
 | `kitty.nix`, `terminator.nix`, `tmux.nix`, `vim.nix` | `homeManager.*` | Terminal / editor |
 | `zsh/` (`zsh.nix`, `powerlevel10k_config.zsh`, `powerlevel10k_jj.zsh`) | `homeManager.common` | Prezto shell and Powerlevel10k prompt, with JJ status replacing Git in JJ workspaces |
-| `ai/` | `homeManager.opencode`, `.fabric`, `.gitoc`, `.jitoc` | AI tooling; `jitoc.nix` generates descriptions for the current jj working copy — see "opencode config" below |
+| `ai/` | `homeManager.opencode`, `.fabric`, `.gitoc`, `.jitoc` | AI tooling; `jitoc.nix` generates descriptions for the jj working copy or a selected revset — see "opencode config" below |
 | `ai/commands/conventional-commit-ai-prompt.md` | N/A | Emoji-free Conventional Commit prompt used by the OpenCode `commit` command, `gitoc`, and `jitoc` |
 | `_secrets/` | **not imported** | agenix secrets: `secrets.nix` (definitions), `*.age` (encrypted), `syncthing/<host>/` certs+keys |
 
@@ -254,12 +254,14 @@ Both suites run manually, not in CI.
 The `opencode` module imports `gitoc` and `jitoc`. The `commit` command uses
 `commands/conventional-commit-ai-prompt.md` to generate emoji-free messages.
 `gitoc` and `jitoc` pass that prompt text explicitly to `opencode run`, pipe
-`git diff --staged` or `jj diff --git -r @` through stdin, and reject output
-without a Conventional Commit subject. `gitoc --dry-run` uses the same staged
+`git diff --staged` or `jj diff --git -r "$revset"` (default `@`) through stdin,
+and reject output without a Conventional Commit subject. `gitoc --dry-run` uses the same staged
 diff and validation without committing; `--all` still stages files first.
 `jitoc` applies the result with `jj commit` by default. Use
 `jitoc -d` / `jitoc --describe` to run `jj describe -r @` instead, without
-creating a new working-copy change. `jitoc --dry-run` prints the generated
+creating a new working-copy change. `jitoc -r REVSET` / `--revisions REVSET`
+selects the input diff and implies `--describe`, applying the same generated
+message to every selected revision. `jitoc --dry-run` prints the generated
 description without committing or describing, including with `--describe`
 (jj may still snapshot the working copy).
 

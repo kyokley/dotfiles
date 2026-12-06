@@ -10,6 +10,7 @@
         dry_run=false
         describe=false
         show_help=false
+        revset="@"
         while [[ $# -gt 0 ]]; do
           case "$1" in
             -h|--help)
@@ -24,6 +25,15 @@
               describe=true
               shift
               ;;
+            -r|--revisions)
+              if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
+                printf '%s requires a nonempty revset\n' "$1" >&2
+                exit 2
+              fi
+              revset="$2"
+              describe=true
+              shift 2
+              ;;
             *)
               printf 'Unknown option: %s\n' "$1" >&2
               exit 2
@@ -33,10 +43,11 @@
 
         if [[ "$show_help" == true ]]; then
           printf '%s\n' "Usage: jitoc [OPTIONS]"
-          printf '%s\n' "Commit current jj working copy with an AI-generated message."
+          printf '%s\n' "Commit the jj working copy or describe selected revisions with an AI-generated message."
           printf '%s\n' ""
           printf '%s\n' "Options:"
           printf '%s\n' "  -d, --describe Update description instead of committing"
+          printf '%s\n' "  -r, --revisions REVSET  Select revisions (implies --describe)"
           printf '%s\n' "  -n, --dry-run  Generate description but do not commit or describe"
           printf '%s\n' "  -h, --help     Show this help message"
           printf '%s\n' ""
@@ -45,7 +56,7 @@
         fi
 
         diff="$(
-          ${pkgs.jujutsu}/bin/jj --no-pager --color never diff --git -r @
+          ${pkgs.jujutsu}/bin/jj --no-pager --color never diff --git -r "$revset"
         )"
 
         if [[ -z "$diff" ]]; then
@@ -80,7 +91,7 @@
         fi
 
         if [[ "$describe" == true ]]; then
-          ${pkgs.jujutsu}/bin/jj describe -r @ -m "$message"
+          ${pkgs.jujutsu}/bin/jj describe -r "$revset" -m "$message"
         else
           ${pkgs.jujutsu}/bin/jj commit -m "$message"
         fi
