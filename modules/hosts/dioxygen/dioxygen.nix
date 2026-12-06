@@ -62,6 +62,9 @@
             ];
             shell-integration-features = "no-cursor";
             mouse-hide-while-typing = true;
+            notify-on-command-finish = "unfocused";
+            notify-on-command-finish-action = "no-bell,notify";
+            notify-on-command-finish-after = "5s";
           };
         };
       };
