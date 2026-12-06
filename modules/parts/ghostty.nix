@@ -22,6 +22,8 @@ in
         package = pkgs.ghostty-bin;
         enableZshIntegration = true;
         settings = {
+          font-family = "Hack Nerd Font Mono";
+          font-size = 16;
           background = "#000000";
           foreground = "#bbbbbb";
           bold-color = "bright";
