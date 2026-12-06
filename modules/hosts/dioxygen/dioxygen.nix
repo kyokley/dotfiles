@@ -37,6 +37,7 @@
           enable = true;
           package = pkgs.ghostty-bin;
           enableZshIntegration = true;
+          settings.background = "#000000";
         };
       };
     };
