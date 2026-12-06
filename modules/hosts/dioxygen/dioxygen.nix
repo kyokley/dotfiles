@@ -37,7 +37,32 @@
           enable = true;
           package = pkgs.ghostty-bin;
           enableZshIntegration = true;
-          settings.background = "#000000";
+          settings = {
+            background = "#000000";
+            foreground = "#bbbbbb";
+            bold-color = "bright";
+            # Match iTerm2's Yokley profile so indexed prompt colors agree.
+            palette = [
+              "0=#000000"
+              "1=#bb0000"
+              "2=#00bb00"
+              "3=#bbbb00"
+              "4=#0000bb"
+              "5=#bb00bb"
+              "6=#00bbbb"
+              "7=#bbbbbb"
+              "8=#555555"
+              "9=#ff5555"
+              "10=#55ff55"
+              "11=#ffff55"
+              "12=#5555ff"
+              "13=#ff55ff"
+              "14=#55ffff"
+              "15=#ffffff"
+            ];
+            shell-integration-features = "no-cursor";
+            mouse-hide-while-typing = true;
+          };
         };
       };
     };
