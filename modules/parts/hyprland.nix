@@ -217,7 +217,7 @@
               {
                 _args = [
                   (lib.generators.mkLuaInline ''mod .. " + SHIFT + RETURN"'')
-                  (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"kitty\")")
+                  (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"ghostty\")")
                 ];
               }
               {
