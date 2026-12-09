@@ -25,7 +25,11 @@ let
 in {
   flake.modules.homeManager =
     {
-      common = {pkgs, lib, ...}: {
+      common = {
+        pkgs,
+        lib,
+        ...
+      }: {
         programs.ghostty = {
           package = pkgs.ghostty-bin;
           enableZshIntegration = true;
@@ -57,7 +61,11 @@ in {
               "14=#55ffff"
               "15=#ffffff"
             ];
-            shell-integration-features = lib.concatStringsSep "," ["no-cursor" "ssh-terminfo"];
+            shell-integration-features = lib.concatStringsSep "," [
+              "no-cursor"
+              "no-title"
+              "ssh-terminfo"
+            ];
             mouse-hide-while-typing = true;
             notify-on-command-finish = "unfocused";
             notify-on-command-finish-action = lib.concatStringsSep "," [
@@ -67,6 +75,12 @@ in {
             notify-on-command-finish-after = "5s";
           };
         };
+
+        programs.zsh.initContent = lib.mkAfter ''
+          if [[ "$TERM_PROGRAM" == ghostty ]]; then
+            printf '\033]2;👻\007'
+          fi
+        '';
       };
     }
     // builtins.listToAttrs (map mkAttr hosts);
