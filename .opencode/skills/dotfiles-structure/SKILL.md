@@ -65,7 +65,7 @@ The `common` keys are baselines every host inherits; platform keys
 | `flake.nix` | Inputs, flake-parts setup, import-tree wiring |
 | `devenv.nix` / `devenv.yaml` / `.envrc` | Dev shell (direnv + devenv), pre-commit hooks config |
 | `.pre-commit-config.yaml` | **GENERATED** by git-hooks.nix — never edit |
-| `.tangled/workflows/*.yml` | Linux CI: `evaluate.yml` evaluates flake checks and configurations on PRs and main pushes; seven standalone `build-*.yml` NixOS microVM workflows build each unique NixOS and standalone home-manager output on main pushes, using Horus Cachix and uploading when a write token is available |
+| `.tangled/workflows/*.yml` | Linux CI: `evaluate.yml` runs flake checks and evaluates configurations on PRs and main pushes using Horus Cachix |
 | `.github/workflows/test.yml` | Darwin CI: builds the nix-darwin output on ARM macOS on main pushes and uploads to Horus Cachix when a write token is available |
 | `tests/krill-widget.lua` | Standalone Lua regression tests for the Noctalia Krill widget; see "Lua widget tests" |
 | `tests/noctalia-global-workspaces.lua` | Standalone Lua regression tests for the Noctalia global-workspaces plugin; see "Lua widget tests" |
@@ -150,10 +150,9 @@ The `common` keys are baselines every host inherits; platform keys
    (required for agenix secrets).
 3. Register in `modules/hosts/base.nix` with the right generator
    (`mkNixosConfiguration` / `mkDarwinConfiguration` / `mkHomeConfiguration`).
-4. Add the identity to `modules/parts/_secrets/secrets.nix` and the host to
-   the appropriate build workflow under `.tangled/workflows/` (Linux)
-   or `.github/workflows/test.yml` (Darwin). Update the Tangled evaluation
-   loops for NixOS or standalone home-manager hosts.
+4. Add the identity to `modules/parts/_secrets/secrets.nix`. Update the
+   Tangled evaluation loops for NixOS or standalone home-manager hosts, or
+   `.github/workflows/test.yml` for a Darwin host.
 5. Set `home.stateVersion` (and `system.stateVersion`) on first deploy — then
    never touch them.
 
@@ -172,18 +171,15 @@ The `common` keys are baselines every host inherits; platform keys
 - home-manager-only host: `home-manager-switch` → `nh home switch`
   (`nh` flake defaults to `~/dotfiles`, where the repo lives on hosts).
 - macOS: `darwin-rebuild switch --flake .#dioxygen`.
-- Tangled CI evaluates flake checks and configurations on all PRs and pushes
-  to main. Only main pushes build each distinct NixOS and standalone
-  home-manager configuration, in independent NixOS microVM workflows.
-  GitHub Actions retains the ARM macOS nix-darwin build on main pushes.
-  Both use Horus Cachix; uploads require `CACHIX_AUTH_TOKEN`, configured
-  separately in Tangled Settings → Pipelines → Secrets and GitHub secrets.
-  Tangled withholds secrets from fork/patch PRs and runs requiring approval.
-  The NixOS `default` alias shares the `mars` build output.
+- Tangled CI runs flake checks and evaluates configurations on all PRs and
+  pushes to main. GitHub Actions retains the ARM macOS nix-darwin build on
+  main pushes. Both use Horus Cachix; GitHub uploads require
+  `CACHIX_AUTH_TOKEN` in GitHub secrets. The NixOS `default` alias shares
+  the `mars` build output.
 - Select a spindle with the `microvm` engine and `nixos` image before running
   Tangled CI. Its operator must configure a workflow timeout sufficient for
-  the builds (previous GitHub budgets: 15 minutes for evaluation, six hours
-  for each build); Tangled defaults to five minutes, including queue time.
+  evaluation (previous GitHub budget: 15 minutes); Tangled defaults to five
+  minutes, including queue time.
   Tangled has no documented per-workflow timeout or automatic cancellation
   equivalent to GitHub concurrency groups. Darwin stays on GitHub because
   Tangled macOS requires a separate Namespace workspace and federation setup.
