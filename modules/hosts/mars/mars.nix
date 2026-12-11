@@ -48,6 +48,12 @@ in {
         };
       };
 
+      programs = {
+        yazi.enable = true;
+      };
+
+      services.podman.enable = true;
+
       wayland.windowManager.hyprland = {
         settings.monitor = [
           {
