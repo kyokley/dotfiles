@@ -49,7 +49,10 @@ in {
       };
 
       programs = {
-        yazi.enable = true;
+        yazi = {
+          enable = true;
+          shellWrapperName = "y";
+        };
       };
 
       services.podman.enable = true;
