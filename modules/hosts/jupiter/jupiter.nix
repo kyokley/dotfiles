@@ -64,6 +64,8 @@
       ssh.enable = true;
     };
 
+    nix.settings.build-dir = "/var/tmp";
+
     home.stateVersion = "23.11"; # Please read the comment before changing.
   };
 }
