@@ -63,6 +63,7 @@
           pkgs.home-manager
           pkgs.python3Packages.python
           pkgs.uv
+          pkgs.openssh
         ];
 
         shellAliases = {
