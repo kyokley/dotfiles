@@ -38,7 +38,10 @@
       };
 
       nix = {
-        linux-builder.enable = true;
+        linux-builder = {
+          enable = true;
+          config.virtualisation.darwin-builder.memorySize = 6144;
+        };
         distributedBuilds = true;
         gc = {
           automatic = true;
@@ -48,12 +51,14 @@
           trusted-users = [
             "root"
             "${username}"
+            "@admin"
           ];
           download-buffer-size = 524288000;
           experimental-features = ["nix-command" "flakes"];
           auto-optimise-store = true;
         };
       };
+      security.pam.services.sudo_local.touchIdAuth = true;
     };
 
     homeManager.darwin = {
