@@ -49,6 +49,11 @@
       inputs.hyprland.follows = "hyprland"; # Prevents version mismatch.
     };
 
+    hyprwindowshade = {
+      url = "github:ManofJELLO/HyprWindowShade/c84e9bae0503773e647eee50ef3e2ea484660fd4";
+      flake = false;
+    };
+
     darwin = {
       url = "github:lnl7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";

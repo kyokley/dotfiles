@@ -701,6 +701,23 @@
         "type": "github"
       }
     },
+    "hyprwindowshade": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793726622,
+        "narHash": "sha256-a3Fm9wHOQfa2AHGp3KDfjWVC4jVSXErwZb1P5nBUT4c=",
+        "owner": "ManofJELLO",
+        "repo": "HyprWindowShade",
+        "rev": "c84e9bae0503773e647eee50ef3e2ea484660fd4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ManofJELLO",
+        "repo": "HyprWindowShade",
+        "rev": "c84e9bae0503773e647eee50ef3e2ea484660fd4",
+        "type": "github"
+      }
+    },
     "hyprwire": {
       "inputs": {
         "hyprutils": [
@@ -968,6 +985,7 @@
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "hyprland-plugins": "hyprland-plugins",
+        "hyprwindowshade": "hyprwindowshade",
         "import-tree": "import-tree",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-stable": "nixpkgs-stable",

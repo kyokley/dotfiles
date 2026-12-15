@@ -62,7 +62,7 @@ The `common` keys are baselines every host inherits; platform keys
 
 | Path | Purpose |
 |---|---|
-| `flake.nix` | Inputs, flake-parts setup, import-tree wiring |
+| `flake.nix` | Inputs, flake-parts setup, import-tree wiring; `hyprwindowshade` pins the non-flake plugin source |
 | `devenv.nix` / `devenv.yaml` / `.envrc` | Dev shell (direnv + devenv), pre-commit hooks config |
 | `.pre-commit-config.yaml` | **GENERATED** by git-hooks.nix — never edit |
 | `.tangled/workflows/*.yml` | Linux CI: `evaluate.yml` runs flake checks and evaluates configurations on PRs and main pushes using Horus Cachix |
@@ -77,6 +77,7 @@ The `common` keys are baselines every host inherits; platform keys
 
 - `constants.nix` — `defaultUsername = "yokley"`, systems map
 - `generators.nix` — `mkHomeConfiguration`, `mkDarwinConfiguration`, `mkNixosConfiguration`
+- `hyprwindowshade.nix` — packages the pinned HyprWindowShade source with the selected Hyprland compiler, headers, and dependencies
 - `sysc-greet.nix` — re-evaluates the pinned upstream flake with unfree allowed only for `sysc-greet`; repairs its stale Go module fixed-output hash only at the affected upstream revision, shared by NixOS and devenv
 
 ### `modules/parts/` (auto-imported; each registers under `flake.modules.*`)
@@ -446,6 +447,12 @@ is uncertain.
   hook when Home Manager's Hyprland systemd integration is disabled: Hyprland
   skips native environment export under `MANAGERPID`, and UWSM otherwise times
   out waiting for `WAYLAND_DISPLAY` and `HYPRLAND_INSTANCE_SIGNATURE`.
+- HyprWindowShade is built from the pinned non-flake input using Hyprland's
+  own nixpkgs and package. The shared Hyprland Home Manager module loads its
+  store-path `.so` through `hyprctl` on `hyprland.start`, not the `plugins`
+  option: Home Manager's Lua generator loads that list at config-parse time.
+  Keep loading at session start as upstream recommends. No shader effects
+  are enabled by default; add shader tags to Lua window rules separately.
 - Hyprland's master layout re-floats windows whose client maximum-size hints
   cannot fit a tile. The Brave and Firefox rules pair `no_max_size = true`
   with `float = false` for PiP tiling and intentionally match all titles.

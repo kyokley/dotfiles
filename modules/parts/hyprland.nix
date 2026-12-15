@@ -78,6 +78,12 @@
       config,
       ...
     }: let
+      hyprland = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+      hyprPkgs = inputs.hyprland.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+      hyprwindowshade = hyprPkgs.callPackage ../lib/hyprwindowshade.nix {
+        inherit hyprland;
+        src = inputs.hyprwindowshade;
+      };
       monitorsFile = "${config.xdg.configHome}/hypr/monitors.lua";
     in {
       imports = with inputs.self.modules.homeManager; [
@@ -97,7 +103,7 @@
         plugins = [
           # inputs.hyprland-plugins.packages.${pkgs.stdenv.hostPlatform.system}.hyprfocus
         ];
-        package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+        package = hyprland;
         portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
         configType = "lua";
         systemd.enable = false;
@@ -107,8 +113,10 @@
           dofile("${monitorsFile}")
 
           -- UWSM owns session environment export; Hyprland skips it under systemd.
+          -- Session-start loading avoids parse-time dynamic-loader failures.
           hl.on("hyprland.start", function()
             hl.exec_cmd("${lib.getExe pkgs.uwsm} finalize")
+            hl.exec_cmd("${hyprland}/bin/hyprctl plugin load ${hyprwindowshade}/lib/HyprWindowShade.so")
           end)
         '';
 
