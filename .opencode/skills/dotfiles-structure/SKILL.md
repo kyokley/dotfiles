@@ -267,10 +267,11 @@ Both suites run manually, not in CI.
 
 The `opencode` module imports `gitoc` and `jitoc`. The `commit` command uses
 `commands/conventional-commit-ai-prompt.md` to generate emoji-free messages.
-`gitoc` and `jitoc` pass that prompt text explicitly to `opencode run`, pipe
-`git diff --staged` or `jj diff --git -r "$revset"` (default `@`) through stdin,
-and reject output without a Conventional Commit subject. `gitoc --dry-run` uses the same staged
-diff and validation without committing; `--all` still stages files first.
+`gitoc` passes that prompt to `opencode run` with `git diff --staged` on stdin.
+`jitoc` passes the same prompt to `codex exec` with `jj diff --git -r "$revset"`
+(default `@`) on stdin. Both reject output without a Conventional Commit
+subject. `gitoc --dry-run` uses the same staged diff and validation without
+committing; `--all` still stages files first.
 `jitoc` applies the result with `jj commit` by default. Use
 `jitoc -d` / `jitoc --describe` to run `jj describe -r @` instead, without
 creating a new working-copy change. `jitoc -r REVSET` / `--revisions REVSET`
@@ -478,13 +479,13 @@ is uncertain.
   directories containing real `server.js` and, when needed, `tui.js` files.
   Re-export source package entries from those wrappers; do not configure an npm
   package root or a direct compiled file as a local directory plugin.
-- `gitoc` and `jitoc` use `config.programs.opencode.package`, not
-  `pkgs.opencode`, so package overrides also apply to commit generation.
-  Their baked-in store paths do not follow the shell's `opencode` executable.
-  Both preserve OpenCode stderr so generation failures remain visible.
+- `gitoc` uses `config.programs.opencode.package` so package overrides also
+  apply to commit generation. `jitoc` uses the pinned `llm-agents` Codex package
+  with a read-only sandbox and skips the Git repository check for standalone JJ
+  workspaces. Both helpers preserve executor stderr so failures remain visible.
 - OpenCode v2.0.32's `run` appends piped stdin to its positional prompt; passing
   `"/commit"` there does not expand the configured command. It has no
-  `--command` flag. Both helpers therefore pass the generator instructions directly.
+  `--command` flag. `gitoc` passes the generator instructions directly.
 - This skill self-maintains: after any structure-relevant change, follow the
   Maintenance protocol above. `AGENTS.md` at the repo root reminds every
   session of this duty.

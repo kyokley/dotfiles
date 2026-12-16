@@ -1,9 +1,10 @@
 {
   flake.modules.homeManager.jitoc = {
-    config,
+    inputs,
     pkgs,
     ...
   }: let
+    codex = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex;
     jitoc = pkgs.writeShellApplication {
       name = "jitoc";
       text = ''
@@ -68,7 +69,7 @@
         $(< ${./commands/conventional-commit-ai-prompt.md})"
 
         if ! message="$(
-          printf '%s\n' "$diff" | ${config.programs.opencode.package}/bin/opencode --log-level info run --title "jitoc generator" "$prompt"
+          printf '%s\n' "$diff" | ${codex}/bin/codex exec --skip-git-repo-check --sandbox read-only --color never "$prompt"
         )"; then
           printf '%s\n' "Failed to generate description" >&2
           exit 1
