@@ -7,6 +7,7 @@
     syncthing
     obsidian
     cachix
+    codex
   ];
 
   nixos_modules = with inputs.self.modules.nixos; [

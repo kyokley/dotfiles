@@ -73,6 +73,7 @@
       url = "github:kyokley/ai-browser";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs = inputs:
