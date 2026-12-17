@@ -1,5 +1,6 @@
 {inputs, ...}: let
   home_modules = with inputs.self.modules.homeManager; [
+    laptop
     dev
     opencode
     distributedBuilds

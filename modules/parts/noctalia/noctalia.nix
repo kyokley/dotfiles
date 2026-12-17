@@ -9,6 +9,11 @@
           substituteInPlace src/app/application_services.cpp \
             --replace-fail 'if (m_skipLockOnNextSleep) {' \
               'if (m_skipLockOnNextSleep && !m_configService.shouldLockBeforeSuspend()) {'
+
+          substituteInPlace src/hooks/battery_hook_state.cpp \
+            --replace-fail '{"NOCTALIA_BATTERY_PERCENT", std::to_string(percent)}' \
+              '{"NOCTALIA_BATTERY_PERCENT_PREVIOUS", std::to_string(*m_lastPercent)},
+                    {"NOCTALIA_BATTERY_PERCENT", std::to_string(percent)}'
         '';
     });
 in {
