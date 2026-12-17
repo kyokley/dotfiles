@@ -7,6 +7,7 @@
         syncthing
         obsidian
         cachix
+        codex
       ];
 
       home = {
