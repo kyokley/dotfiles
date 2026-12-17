@@ -5,6 +5,7 @@
       systemd-services
       syncthing
       dev
+      codex
     ];
 
     nixos_imports = with inputs.self.modules.nixos; [
