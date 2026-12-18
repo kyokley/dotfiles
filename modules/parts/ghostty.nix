@@ -73,6 +73,8 @@ in {
               "notify"
             ];
             notify-on-command-finish-after = "5s";
+            working-directory = "home";
+            window-inherit-working-directory = false;
           };
         };
 
