@@ -476,7 +476,9 @@ is uncertain.
 - Noctalia 5.8.0's battery percentage hook exposes the current charge only.
   The shared package patch adds `NOCTALIA_BATTERY_PERCENT_PREVIOUS` so the
   `mars` hook can detect discharge crossings on the first event after startup.
-  Noctalia's built-in critical alerts at 5% and 2% stay enabled on `mars`.
+  The laptop module matches the hook's `Battery` app name to omit its alerts
+  from notification history while preserving toasts. Noctalia's built-in
+  critical alerts at 5% and 2% are internal toasts and already skip history.
 - An unversioned OpenCode plugin name can load a stale `@latest` cache instead
   of the version pinned in `ai/package.json`. OpenCode v2.0.32's local-directory
   plugin loader does not honor package exports: configure Nix-built adapter

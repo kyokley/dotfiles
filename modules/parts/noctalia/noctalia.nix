@@ -345,6 +345,10 @@ in {
                 match = "slack";
                 allow_permanent = false;
               };
+              battery = {
+                match = "Battery";
+                save_history = false;
+              };
             };
           };
 
