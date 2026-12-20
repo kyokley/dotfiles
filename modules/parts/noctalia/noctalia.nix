@@ -86,6 +86,7 @@ in {
             enabled = [
               "noctalia/bongocat"
               "dotnetrob/cat"
+              "ashur-d/wallpaper-widget"
               "yokley/krill"
               "yokley/workspace-layout"
               "yokley/global-workspaces"
@@ -265,6 +266,7 @@ in {
                 start = [
                   "global_workspaces"
                   "workspace_layout"
+                  "wallpaper_widget"
                 ];
                 # noctalia merges per-lane: absent center/end keep the default
                 # widget lists (clock; media/tray/notifications/.../session).
@@ -468,6 +470,9 @@ in {
             };
             global_workspaces = {
               type = "yokley/global-workspaces:global-workspaces";
+            };
+            wallpaper_widget = {
+              type = "ashur-d/wallpaper-widget:widget";
             };
 
             # Bongo cat (official plugin noctalia/bongocat). Reads keyboard
