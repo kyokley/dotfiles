@@ -357,6 +357,7 @@ in {
           widget = {
             active_window = {
               max_length = 400;
+              min_length = 0;
               title_scroll = "on_hover";
             };
             audio_visualizer = {
