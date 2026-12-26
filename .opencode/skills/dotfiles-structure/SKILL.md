@@ -408,6 +408,9 @@ is uncertain.
   and initial-handshake timeout, not a DNS or total substitution timeout.
   Mercury needs no additional cache service. Only paths still present
   in Mercury's store can be reused; remote garbage collection can remove them.
+- Proton VPN 4.22.0 installs Python metadata under `proton-vpn-gtk-app`.
+  Mars corrects the nixpkgs derivation's `pname` for that version so the Python
+  metadata check can find it. Review the override on the next package update.
 - Powerlevel10k builds segments before `p10k-on-pre-prompt` runs. The JJ
   segment uses deferred variable references so this hook's refreshed text
   appears immediately. Three fixed-color segments use mutually exclusive deferred

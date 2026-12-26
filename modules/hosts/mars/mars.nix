@@ -154,7 +154,11 @@ in {
 
       environment = {
         systemPackages = with pkgs; [
-          proton-vpn
+          (proton-vpn.overrideAttrs (old:
+            lib.optionalAttrs (old.version == "4.22.0" && old.pname == "proton-vpn") {
+              # Match the distribution name used by the Python metadata check.
+              pname = "proton-vpn-gtk-app";
+            }))
           spotify
           steam-devices-udev-rules
         ];
