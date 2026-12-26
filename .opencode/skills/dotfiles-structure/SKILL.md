@@ -360,6 +360,10 @@ is uncertain.
 
 ## Conventions & gotchas
 
+- Devenv 2.4.0 builds its Nix 2.35 fork using nixpkgs' `nixComponents_git`
+  scope. That scope selects libgit2 2.x, which removed APIs the fork needs.
+  The `dev` Home Manager module gives only Devenv's scope the libgit2 1.x
+  package. Review the override when Devenv is updated.
 - Underscore prefix (`_secrets/`, `_bun.nix`) = invisible to import-tree.
 - Hosts explicitly opt into parts — a new part does nothing until imported.
 - `stateVersion` comments say "Don't touch me!" — obey.

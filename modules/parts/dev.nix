@@ -8,6 +8,20 @@
       nixvim-output,
       ...
     }: let
+      devenv =
+        if pkgs.devenv.version == "2.4.0"
+        then
+          pkgs.devenv.override {
+            nixVersions =
+              pkgs.nixVersions
+              // {
+                # Devenv's Nix 2.35 source still uses the libgit2 1.x API.
+                nixComponents_git = pkgs.nixVersions.nixComponents_git.overrideScope (_: _: {
+                  inherit (pkgs) libgit2;
+                });
+              };
+          }
+        else pkgs.devenv;
       AGE_DIR = "${config.home.homeDirectory}/.config/age";
       AGE_IDENTITY_FILE = "${AGE_DIR}/plugin-identity.txt";
       AGE_KEYS_FILE = "${AGE_DIR}/keys.txt";
@@ -26,8 +40,8 @@
         '';
       };
     in {
-      home.packages =
-        with pkgs; [
+      home.packages = with pkgs;
+        [
           age
           devenv
           direnv
