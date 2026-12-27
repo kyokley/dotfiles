@@ -22,7 +22,7 @@
           logind = {
             settings.Login = {
               HandleLidSwitch = "suspend";
-              HandleLidSwitchExternalPower = "ignore";
+              HandleLidSwitchDocked = "suspend";
               HandlePowerKey = "ignore";
               IdleAction = "suspend";
               IdleActionSec = "10m";
@@ -30,7 +30,7 @@
           };
         };
         systemd.services.logind-ac-idle-inhibitor = {
-          description = "Inhibit logind idle suspend while on AC power";
+          description = "Inhibit sleep on AC power with an external monitor connected";
           wantedBy = ["multi-user.target"];
           serviceConfig = {
             ExecStart = pkgs.writeShellScript "logind-ac-idle-inhibitor" ''
@@ -44,22 +44,37 @@
                 return 1
               }
 
+              external_monitor_connected() {
+                for status in /sys/class/drm/card*-*/status; do
+                  case "$status" in
+                    */card*-eDP-*|*/card*-LVDS-*|*/card*-DSI-*|*/card*-Writeback-*) continue ;;
+                  esac
+                  if [ -r "$status" ] && [ "$(<"$status")" = "connected" ]; then
+                    return 0
+                  fi
+                done
+                return 1
+              }
+
+              should_inhibit() {
+                ac_online && external_monitor_connected
+              }
+
               if [ "$1" = "--inhibit-watcher" ]; then
-                while ac_online; do
+                while should_inhibit; do
                   ${pkgs.coreutils}/bin/sleep 5
                 done
                 exit 0
               fi
 
               while :; do
-                if ac_online; then
-                  ${pkgs.systemd}/bin/systemd-inhibit --what=sleep --mode=block \
+                if should_inhibit; then
+                  ${pkgs.systemd}/bin/systemd-inhibit --what=sleep:handle-lid-switch --mode=block \
                     --who=logind-ac-idle-inhibitor \
-                    --why="AC power is connected" \
+                    --why="AC power and an external monitor are connected" \
                     "$0" --inhibit-watcher
-                else
-                  ${pkgs.coreutils}/bin/sleep 5
                 fi
+                ${pkgs.coreutils}/bin/sleep 5
               done
             '';
             Restart = "always";
