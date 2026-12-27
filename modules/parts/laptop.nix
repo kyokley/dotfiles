@@ -22,7 +22,6 @@
           logind = {
             settings.Login = {
               HandleLidSwitch = "suspend";
-              HandleLidSwitchDocked = "suspend";
               HandlePowerKey = "ignore";
               IdleAction = "suspend";
               IdleActionSec = "10m";
