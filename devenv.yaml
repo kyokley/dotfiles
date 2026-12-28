@@ -18,6 +18,4 @@ inputs:
         follows: nixpkgs
 allowUnfree: true
 secretspec:
-  enable: true
-  provider: keyring
-  cachix_auth_token: false
+  enable: false
