@@ -194,6 +194,8 @@ The `common` keys are baselines every host inherits; platform keys
 ### Dev shell & formatting
 
 - `direnv allow` (or `devenv shell`) — provides bun, bun2nix, sysc-greet.
+- The shared `sysc-greet` adapter backports Sway's libinput 1.32 support
+  for the affected devenv-nixpkgs pin. Review it when updating that pin.
 - Shell startup skips automatic SecretSpec lookup so the public Horus cache
   works without a keyring. Cachix pushes can use `CACHIX_AUTH_TOKEN` from the
   environment, which the `cachix` Home Manager module supplies via agenix.
