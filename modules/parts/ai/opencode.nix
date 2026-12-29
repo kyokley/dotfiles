@@ -122,7 +122,23 @@
       username,
       ...
     }: let
-      bun2nix-lib = inputs.bun2nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      system = pkgs.stdenv.hostPlatform.system;
+      bun2nix = inputs.bun2nix;
+      # The cache builder uses Bun2nix's own flake outputs, even in its overlay.
+      bun2nixInputs =
+        bun2nix.inputs
+        // {
+          nixpkgs =
+            bun2nix.inputs.nixpkgs
+            // {legacyPackages = bun2nix.inputs.nixpkgs.legacyPackages // {${system} = pkgs;};};
+        };
+      bun2nixDarwin =
+        (import "${bun2nix}/flake.nix").outputs (bun2nixInputs
+          // {self = bun2nix // bun2nixDarwin // {inputs = bun2nixInputs;};});
+      bun2nix-lib =
+        if pkgs.stdenv.hostPlatform.isDarwin
+        then bun2nixDarwin.packages.${system}.default
+        else bun2nix.packages.${system}.default;
       opencode_base_package =
         if pkgs.stdenv.hostPlatform.isLinux
         then

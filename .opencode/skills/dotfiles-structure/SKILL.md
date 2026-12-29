@@ -365,6 +365,12 @@ is uncertain.
 
 ## Conventions & gotchas
 
+- Clang on Darwin rejects incompatible pointer types in the generated Zig
+  0.15.2 and 0.16.0 bootstrap C. The Darwin Home Manager overlay adjusts
+  those compiler builds for Bun2nix and Devenv's `libghostty-vt` dependency.
+  OpenCode re-evaluates the pinned Bun2nix flake with Home Manager's package
+  set on Darwin so its cache builder also uses the patched compiler. Review
+  the workaround when updating Zig or Bun2nix.
 - Devenv 2.4.0 builds its Nix 2.35 fork using nixpkgs' `nixComponents_git`
   scope. That scope selects libgit2 2.x, which removed APIs the fork needs.
   The `dev` Home Manager module gives only Devenv's scope the libgit2 1.x

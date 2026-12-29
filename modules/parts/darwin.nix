@@ -74,10 +74,23 @@
 
       nixpkgs = {
         overlays = [
-          (final: prev: {
+          (final: prev: let
+            # Apple's uintptr_t and uint64_t have the same width but different
+            # underlying types. Allow Zig's generated bootstrap C to compile.
+            fixZigBootstrap = zig:
+              zig.overrideAttrs (old: {
+                env =
+                  old.env
+                  // {
+                    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types -fno-strict-aliasing";
+                  };
+              });
+          in {
             direnv = prev.direnv.overrideAttrs (_: {
               doCheck = false;
             });
+            zig_0_15 = fixZigBootstrap prev.zig_0_15;
+            zig_0_16 = fixZigBootstrap prev.zig_0_16;
           })
         ];
         config = {
