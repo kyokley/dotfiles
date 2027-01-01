@@ -40,6 +40,7 @@
             "steam-unwrapped"
             "obsidian"
             "sysc-greet"
+            "snes9x-gtk"
           ];
       };
 
