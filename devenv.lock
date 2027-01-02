@@ -26,11 +26,11 @@
     "devenv": {
       "locked": {
         "dir": "src/modules",
-        "lastModified": 1798398955,
-        "narHash": "sha256-/Hrqw0rXPnVhd+jzMfaOGTacF7LYdmaIdjuhVIei3CU=",
+        "lastModified": 1798640119,
+        "narHash": "sha256-Xc/Fg8czK3n5pi8j2/1BFevcq7QFnzh6EIM45sRp2Es=",
         "owner": "cachix",
         "repo": "devenv",
-        "rev": "3e7e6941e0ce0fb4754a0c25e6523a25665cc142",
+        "rev": "f1c52ba49db3ad0eb9d8005912b506da4ce61fd6",
         "type": "github"
       },
       "original": {
@@ -195,11 +195,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798210154,
-        "narHash": "sha256-7+c/NZlfG9+Vi64Q3HMNnHNu+Abg6RWXsJ5BZTdfWBk=",
+        "lastModified": 1798852952,
+        "narHash": "sha256-stJFRYHwWSsazGs3D4eeOu7rrXMwbioW9NCwHuwW2EY=",
         "owner": "Nomadcxx",
         "repo": "sysc-greet",
-        "rev": "e1c1152e4ae7c457c292e5b4c8c13b2acca88e0c",
+        "rev": "f6b57077b605cc79d230c7acef0ef9e50c2b682e",
         "type": "github"
       },
       "original": {
